@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox styleClass="content-area" spacing="20"
+      stylesheets="@../css/style.css"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.DashboardController">
+
+    <!-- Cabeçalho da página -->
+    <VBox spacing="2">
+        <Label text="Dashboard" styleClass="page-title"/>
+        <Label text="Visão geral do sistema acadêmico" styleClass="page-subtitle"/>
+    </VBox>
+
+    <!-- Linha de indicadores (cards) -->
+    <HBox spacing="18">
+        <VBox styleClass="card,card-blue" spacing="6" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Alunos" styleClass="card-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="🎓" styleClass="card-icon"/>
+            </HBox>
+            <Label fx:id="lblTotalAlunos" text="0" styleClass="card-value"/>
+            <Label text="Total cadastrado" styleClass="card-label"/>
+        </VBox>
+
+        <VBox styleClass="card,card-green" spacing="6" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Professores" styleClass="card-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="👨‍🏫" styleClass="card-icon"/>
+            </HBox>
+            <Label fx:id="lblTotalProfessores" text="0" styleClass="card-value"/>
+            <Label text="Total cadastrado" styleClass="card-label"/>
+        </VBox>
+
+        <VBox styleClass="card,card-orange" spacing="6" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Disciplinas" styleClass="card-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="📚" styleClass="card-icon"/>
+            </HBox>
+            <Label fx:id="lblTotalDisciplinas" text="0" styleClass="card-value"/>
+            <Label text="Total cadastrado" styleClass="card-label"/>
+        </VBox>
+
+        <VBox styleClass="card,card-purple" spacing="6" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Turmas" styleClass="card-label"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="🏫" styleClass="card-icon"/>
+            </HBox>
+            <Label fx:id="lblTotalTurmas" text="0" styleClass="card-value"/>
+            <Label text="Total cadastrado" styleClass="card-label"/>
+        </VBox>
+    </HBox>
+
+    <!-- Linha de painéis -->
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+
+        <!-- Painel de boas-vindas -->
+        <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
+            <Label text="Bem-vindo ao EducaGest" styleClass="page-title"/>
+            <Label text="Utilize o menu lateral para navegar entre os módulos de cadastro, lançamento de notas, controle de frequência, relatórios e persistência de dados."
+                   styleClass="page-subtitle" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="10">
+                <VBox styleClass="card,card-blue" spacing="2" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblMediaGeral" text="0,0" styleClass="card-value"/>
+                    <Label text="Média geral" styleClass="card-label"/>
+                </VBox>
+                <VBox styleClass="card,card-green" spacing="2" HBox.hgrow="ALWAYS">
+                    <Label fx:id="lblFrequenciaMedia" text="0%" styleClass="card-value"/>
+                    <Label text="Frequência média" styleClass="card-label"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Painel de status do sistema -->
+        <VBox styleClass="card" spacing="12" prefWidth="320">
+            <Label text="Status do Sistema" styleClass="page-title"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="●" styleClass="status-dot-ok"/>
+                <Label text="Base de dados carregada" styleClass="card-label"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="●" styleClass="status-dot-ok"/>
+                <Label text="Backup automático ativo" styleClass="card-label"/>
+            </HBox>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="●" styleClass="status-dot-warn"/>
+                <Label fx:id="lblAlunosRecuperacao" text="0 alunos em recuperação" styleClass="card-label"/>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="lblUltimaAtualizacao" text="Última atualização: --" styleClass="page-subtitle"/>
+        </VBox>
+    </HBox>
+
+</VBox>
