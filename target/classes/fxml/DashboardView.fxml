@@ -9,15 +9,14 @@
       stylesheets="@../css/style.css"
       xmlns="http://javafx.com/javafx/17"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controller.DashboardController">
+      fx:controller="com.educagest.controller.DashboardController">
 
-    <!-- Cabeçalho da página -->
     <VBox spacing="2">
         <Label text="Dashboard" styleClass="page-title"/>
         <Label text="Visão geral do sistema acadêmico" styleClass="page-subtitle"/>
     </VBox>
 
-    <!-- Linha de indicadores (cards) -->
+    <!-- Cards de totais -->
     <HBox spacing="18">
         <VBox styleClass="card,card-blue" spacing="6" HBox.hgrow="ALWAYS">
             <HBox alignment="CENTER_LEFT">
@@ -60,10 +59,9 @@
         </VBox>
     </HBox>
 
-    <!-- Linha de painéis -->
+    <!-- Painéis inferiores -->
     <HBox spacing="18" VBox.vgrow="ALWAYS">
 
-        <!-- Painel de boas-vindas -->
         <VBox styleClass="card" spacing="12" HBox.hgrow="ALWAYS">
             <Label text="Bem-vindo ao EducaGest" styleClass="page-title"/>
             <Label text="Utilize o menu lateral para navegar entre os módulos de cadastro, lançamento de notas, controle de frequência, relatórios e persistência de dados."
@@ -81,7 +79,6 @@
             </HBox>
         </VBox>
 
-        <!-- Painel de status do sistema -->
         <VBox styleClass="card" spacing="12" prefWidth="320">
             <Label text="Status do Sistema" styleClass="page-title"/>
             <HBox spacing="8" alignment="CENTER_LEFT">
