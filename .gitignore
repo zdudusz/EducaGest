@@ -1,0 +1,14 @@
+# Build output
+bin/
+target/
+
+# Dados em runtime (contem dados serializados, incl. senhas em texto puro, e logs/relatorios gerados)
+dados/
+
+# IDE
+.vscode/
+*.iml
+.idea/
+
+# Claude Code (configuracoes locais, nao compartilhadas)
+.claude/settings.local.json
