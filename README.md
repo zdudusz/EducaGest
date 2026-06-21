@@ -3,7 +3,7 @@
 Sistema desktop em Java + Swing para cadastro de alunos, lançamento de notas,
 controle de frequência e geração de relatórios de desempenho. Os dados são
 persistidos localmente em arquivos serializados (`.ser`), sem necessidade de
-internet ou banco de dados. Interface em **tema escuro (Dark Mode)** com
+internet ou banco de dados. Interface em **tema claro (branco e azul claro)** com
 **tela de login e perfis de acesso** (Professor / Aluno).
 
 ## Como importar no Eclipse
@@ -62,11 +62,11 @@ Ao iniciar, o sistema exibe a **TelaLogin** com dois perfis:
   validação centralizada em `Pessoa.setTelefone`, valendo para alunos e professores.
 - **Nota:** entre 0 e 10. **Carga horária / peso:** positivos.
 
-## Tema visual (Dark Mode)
+## Tema visual (Light Mode)
 
-Paleta escura moderna definida em `ui.Tema`: fundo `#121212`, superfícies `#252526`/`#2D2D30`,
-cor primária roxo Material `#BB86FC`, secundária teal `#03DAC6`, texto `#E0E0E0`.
-O Look and Feel Nimbus é reconfigurado via `UIManager` para refletir o tema escuro em
+Paleta clara definida em `ui.Tema`: fundo `#F4F8FD`, superfícies brancas `#FFFFFF`/`#E9F2FC`,
+cor primária azul `#2F6FED`, secundária azul `#0284C7`, texto `#1E293B`. O Look and Feel
+cross-platform (Metal) é reconfigurado via `UIManager` para refletir o tema claro em
 campos, tabelas, dropdowns, abas e diálogos.
 
 ## Funcionalidades
