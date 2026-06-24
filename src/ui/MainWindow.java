@@ -73,7 +73,7 @@ public class MainWindow extends JFrame {
         header.setBorder(BorderFactory.createEmptyBorder(28, 20, 28, 20));
 
         JLabel logo = new JLabel("EducaGest");
-        logo.setFont(new Font("SansSerif", Font.BOLD, 22));
+        logo.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 22));
         logo.setForeground(Tema.PRIMARIA);
         logo.setAlignmentX(Component.LEFT_ALIGNMENT);
 
@@ -96,7 +96,7 @@ public class MainWindow extends JFrame {
 
         // Secao de navegacao
         JLabel secao = new JLabel("  NAVEGACAO");
-        secao.setFont(new Font("SansSerif", Font.BOLD, 10));
+        secao.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 10));
         secao.setForeground(Tema.TEXTO_FRACO);
         secao.setBorder(BorderFactory.createEmptyBorder(8, 20, 8, 0));
         barra.add(secao);
@@ -131,6 +131,11 @@ public class MainWindow extends JFrame {
 
         if (perfil == Perfil.PROFESSOR) {
             JButton salvar = criarBotaoAcao("  Salvar dados");
+            salvar.setForeground(Tema.PRIMARIA);
+            salvar.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override public void mouseEntered(java.awt.event.MouseEvent e) { salvar.setForeground(Tema.PRIMARIA_ESC); }
+                @Override public void mouseExited(java.awt.event.MouseEvent e)  { salvar.setForeground(Tema.PRIMARIA); }
+            });
             salvar.addActionListener(e -> {
                 Repositorio.getInstancia().salvarTudo();
                 JOptionPane.showMessageDialog(this, "Dados salvos com sucesso!");
@@ -187,7 +192,7 @@ public class MainWindow extends JFrame {
         }
         alvo.setForeground(Tema.PRIMARIA_ESC);
         alvo.setBackground(Tema.SIDEBAR_ATIVO);
-        alvo.setFont(new Font("SansSerif", Font.BOLD, 14));
+        alvo.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 14));
         botaoAtivo = alvo;
     }
 

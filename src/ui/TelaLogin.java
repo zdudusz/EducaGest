@@ -62,12 +62,12 @@ public class TelaLogin extends JFrame {
         topo.setOpaque(false);
 
         JLabel logo = new JLabel("EducaGest");
-        logo.setFont(new Font("SansSerif", Font.BOLD, 36));
+        logo.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 36));
         logo.setForeground(Tema.PRIMARIA);
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JLabel badge = new JLabel("SISTEMA DE GESTAO ESCOLAR");
-        badge.setFont(new Font("SansSerif", Font.BOLD, 10));
+        badge.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 10));
         badge.setForeground(Tema.TEXTO_FRACO);
         badge.setAlignmentX(Component.CENTER_ALIGNMENT);
         badge.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));

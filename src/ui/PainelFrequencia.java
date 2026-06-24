@@ -121,7 +121,7 @@ public class PainelFrequencia extends JPanel {
 
         JLabel label = Tema.rotulo("FREQUENCIA ATUAL");
         label.setFont(Tema.FONTE_PEQUENA);
-        lblPercentual.setFont(new Font("SansSerif", Font.BOLD, 28));
+        lblPercentual.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 28));
         lblPercentual.setForeground(Tema.TEXTO);
 
         JPanel bloco = new JPanel();

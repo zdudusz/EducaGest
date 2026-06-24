@@ -109,7 +109,7 @@ public class PainelAvaliacoes extends JPanel {
 
         JLabel mLabel = Tema.rotulo("MEDIA");
         mLabel.setFont(Tema.FONTE_PEQUENA);
-        lblMedia.setFont(new Font("SansSerif", Font.BOLD, 28));
+        lblMedia.setFont(new Font(Tema.FONTE_FAMILIA, Font.BOLD, 28));
         lblMedia.setForeground(Tema.TEXTO);
 
         JLabel sLabel = Tema.rotulo("SITUACAO");

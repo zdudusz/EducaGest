@@ -7,6 +7,9 @@ import java.awt.*;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.geom.RoundRectangle2D;
+import java.io.InputStream;
+import java.util.Arrays;
+import java.util.HashSet;
 
 public final class Tema {
 
@@ -23,18 +26,46 @@ public final class Tema {
     public static final Color PRIMARIA_ESC = new Color(0x1D, 0x4E, 0xD8);
     public static final Color SECUNDARIA   = new Color(0x02, 0x84, 0xC7);
     public static final Color SUCESSO      = new Color(0x16, 0xA3, 0x4A);
+    public static final Color SUCESSO_ESC  = new Color(0x0F, 0x76, 0x34);
     public static final Color PERIGO       = new Color(0xDC, 0x26, 0x26);
     public static final Color ALERTA       = new Color(0xD9, 0x77, 0x06);
     public static final Color TEXTO        = new Color(0x1E, 0x29, 0x3B);
     public static final Color TEXTO_FRACO  = new Color(0x64, 0x74, 0x8B);
     public static final Color BORDA        = new Color(0xCB, 0xD9, 0xEC);
 
-    // === Tipografia ===
-    public static final Font FONTE_TITULO    = new Font("SansSerif", Font.BOLD, 22);
-    public static final Font FONTE_SUBTITULO = new Font("SansSerif", Font.BOLD, 14);
-    public static final Font FONTE_NORMAL    = new Font("SansSerif", Font.PLAIN, 13);
-    public static final Font FONTE_PEQUENA   = new Font("SansSerif", Font.PLAIN, 11);
-    public static final Font FONTE_MONO      = new Font("Monospaced", Font.PLAIN, 13);
+    // === Tipografia — usa Inter se disponivel, senao Segoe UI, senao SansSerif ===
+    public static final String FONTE_FAMILIA = detectarFamilia();
+
+    private static String detectarFamilia() {
+        HashSet<String> disponiveis = new HashSet<>(Arrays.asList(
+            GraphicsEnvironment.getLocalGraphicsEnvironment().getAvailableFontFamilyNames()));
+        for (String c : new String[]{"Inter", "Segoe UI", "SF Pro Display", "Helvetica Neue"}) {
+            if (disponiveis.contains(c)) return c;
+        }
+        return "SansSerif";
+    }
+
+    public static final Font FONTE_TITULO    = new Font(FONTE_FAMILIA, Font.BOLD,  24);
+    public static final Font FONTE_SUBTITULO = new Font(FONTE_FAMILIA, Font.BOLD,  15);
+    public static final Font FONTE_NORMAL    = new Font(FONTE_FAMILIA, Font.PLAIN, 13);
+    public static final Font FONTE_PEQUENA   = new Font(FONTE_FAMILIA, Font.PLAIN, 11);
+    public static final Font FONTE_MONO      = new Font("Monospaced",  Font.PLAIN, 13);
+
+    // Registra Inter a partir dos arquivos do projeto (chamado em aplicarLookAndFeel)
+    private static void registrarInterDoClasspath() {
+        String[] arquivos = {
+            "/fonts/Inter-Regular.ttf",
+            "/fonts/Inter-Bold.ttf",
+            "/fonts/Inter-Medium.ttf",
+            "/fonts/Inter-SemiBold.ttf"
+        };
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        for (String arq : arquivos) {
+            try (InputStream is = Tema.class.getResourceAsStream(arq)) {
+                if (is != null) ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, is));
+            } catch (Exception ignored) {}
+        }
+    }
 
     // === Botao com cantos arredondados ===
     public static class BotaoRound extends JButton {
@@ -88,6 +119,10 @@ public final class Tema {
 
     public static JButton botaoPerigo(String texto) {
         return new BotaoRound(texto, PERIGO, Color.WHITE);
+    }
+
+    public static JButton botaoSucesso(String texto) {
+        return new BotaoRound(texto, SUCESSO, Color.WHITE);
     }
 
     public static JButton botaoNeutro(String texto) {
@@ -200,6 +235,9 @@ public final class Tema {
     // que pinta diretamente sem esse cache, garantindo proporcao correta em
     // qualquer tamanho de janela.
     public static void aplicarLookAndFeel() {
+        // Registra Inter do classpath antes de qualquer componente ser criado
+        registrarInterDoClasspath();
+
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (Exception ignored) {}
@@ -238,5 +276,16 @@ public final class Tema {
         UIManager.put("ScrollBar.thumb", SUPERFICIE_2);
         UIManager.put("ScrollBar.track", FUNDO);
         UIManager.put("defaultFont", FONTE_NORMAL);
+        UIManager.put("Button.font", FONTE_SUBTITULO);
+        UIManager.put("Label.font", FONTE_NORMAL);
+        UIManager.put("ComboBox.font", FONTE_NORMAL);
+        UIManager.put("TextField.font", FONTE_NORMAL);
+        UIManager.put("PasswordField.font", FONTE_NORMAL);
+        UIManager.put("TextArea.font", FONTE_NORMAL);
+        UIManager.put("Table.font", FONTE_NORMAL);
+        UIManager.put("TableHeader.font", FONTE_SUBTITULO);
+        UIManager.put("TabbedPane.font", FONTE_SUBTITULO);
+        UIManager.put("OptionPane.messageFont", FONTE_NORMAL);
+        UIManager.put("OptionPane.buttonFont", FONTE_SUBTITULO);
     }
 }

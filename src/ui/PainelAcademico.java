@@ -278,7 +278,7 @@ public class PainelAcademico extends JPanel {
         panMatricula.add(comboAlunoMatricula);
         panMatricula.add(Tema.rotulo("na turma:"));
         panMatricula.add(comboTurmaMatricula);
-        JButton btnMatricular = Tema.botaoSecundario("Matricular");
+        JButton btnMatricular = Tema.botaoSucesso("Matricular");
         panMatricula.add(btnMatricular);
 
         g.gridx = 0; g.gridy = 8; g.gridwidth = 4;
