@@ -34,6 +34,17 @@ replay_pid*
 .vscode/
 *.iml
 .idea/
+.settings/
 
-# Claude Code (configuracoes locais, nao compartilhadas)
-.claude/settings.local.json
+# Claude Code
+.claude/
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Arquivos temporarios
+*.tmp
+*.bak
+*.swp
